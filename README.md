@@ -1,37 +1,80 @@
-# தாய்மடி — interactive pregnancy-care prototype
+<div align="center">
 
-## Scope and safety
-This workspace is a new React/Vite implementation, not an import of thaaymadi.site. Existing production code, accounts, records and backend were not available here. This version is intentionally a browser-local demonstration, as established in the development conversation. Do not enter real health information or contact details.
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=34&duration=2800&pause=900&color=16C7B7&center=true&vCenter=true&width=850&lines=THAAYMADI;Smart+Pregnancy+Care+%26+Monitoring;Technology+with+Care+for+Mother+and+Baby" alt="THAAYMADI animated title" />
 
-Implemented: Tamil-default interface with six persistent language choices, a connected seven-stage workflow, role demonstration dashboards, simulated pulse/contact-temperature/band-motion streams, manual demo entries, symptom questionnaires and comparisons, unmodified PDF/JPEG/PNG storage in IndexedDB, document previews/download/deletion, local doctor-role reviews, contact preferences, appointment requests, SOS events and local acknowledgment, a 1–40 week educational navigation/checklist, date-filtered history, report preview and multi-page PDF download using the uploaded banner, reduced-motion preferences and catch-all routing.
+<p><strong>A connected digital pregnancy-care concept bringing wearable sensing, health-record management and mother–doctor access into one platform.</strong></p>
 
-Not implemented: secure authentication, email verification/reset, authorization/RLS, private cloud storage, actual patient assignments, real Bluetooth or sensor connectivity, clinical validation, automated clinician-approved triage rules, notification providers, emergency calls, OCR/AI analysis, conversational AI, remote backups or clinically reviewed week-specific content. Screens explicitly identify these limitations. Roles change presentation only; all demo roles inspect the same local workspace. An acknowledged SOS event does not mean an emergency responder was notified.
+<p>
+  <a href="https://www.thaaymadi.site/"><img src="https://img.shields.io/badge/Official_Website-Visit-16C7B7?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <img src="https://img.shields.io/badge/Project-THAAYMADI-142D4E?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Focus-Women's_Health-EA7A9A?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Status-Development-667085?style=for-the-badge">
+</p>
 
-## Local data
-Metadata and preferences use localStorage keys prefixed `thaaymadi-`. Original files use the `thaaymadi-prototype` IndexedDB database. Browser storage is not a protected clinical database and is neither encrypted by this application nor backed up. Success feedback follows confirmed local writes. Exported PDFs are demo compilations, not clinical records or diagnoses. Original documents are indexed rather than appended. Patient-entered text, original files and demo clinician notes are never automatically translated. PDF text is browser-rendered to preserve native-script shaping; it is rasterized, not searchable or screen-reader-tagged.
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:102A43,50:087E8B,100:16C7B7&height=4&section=header" width="100%">
 
-## Run and publish
-Use the existing project scripts to run Vite or build the project; do not replace package.json. Runtime dependencies include React Router, Framer Motion, Lucide, Recharts, react-hook-form, Zod, the Zod resolver, Sonner, html2canvas and jsPDF. The platform installs missing imports. No backend environment variables or API keys are required for this prototype.
+</div>
 
-Publish using the OnSpace Publish control. An exported deployment needs static Vite hosting with SPA fallback to index.html for BrowserRouter paths. Font downloads require access to Google Fonts. The dashboard/PDF banner is imported from `src/assets/dashboard-banner.png`; partner images use only the supplied asset URLs. Keep their proportions and approved wording.
+## ✨ About THAAYMADI
 
-## Verification checklist — browser execution still required
-- Fresh browser: Tamil is the initial language; all six language choices persist and switch without a reload.
-- Explore mother, doctor and administrator demo entry; missing fields/consent show errors. Exit and re-enter without claiming secure authentication.
-- Simulated stream starts, pauses, resumes, stops and resets. Change intervals; verify no simulated samples enter manual history.
-- Add each manual parameter, including slash-form BP; invalid numeric inputs fail. Confirm timestamps and local-calendar date filters.
-- Submit one daily questionnaire. Duplicate daily submission is prevented. Confirm saved answers and comparison on future dates; no normal/healthy/diagnostic status is produced.
-- Upload genuine sample PDF/JPEG/PNG files and reject other types, misleading signatures, empty files and files over 10 MB. Verify original bytes survive storage/download. Test quota/storage-denied failures and unavailable-file states.
-- Change to doctor demo role, review a sample document and add a dated note. Original file must remain unchanged. No actual authorization is implied.
-- Create an SOS after confirmation, cancel an accidental request and acknowledge locally in doctor mode. Status remains not sent; no provider is called.
-- Complete/reset week checklists, inspect all 40 week controls and the explicit clinical-content review notices.
-- Preview/export empty, full and date-range PDFs in every language. Check long names/notes, banner proportions, repeated table headers, footer/page counts, no clipping and contact-consent exclusions. An overflow check aborts export rather than saving a clipped page.
-- Test 360px mobile, tablet and desktop layouts; horizontal report preview stays inside its dialog. Check keyboard focus, Escape, native dialog focus trapping, language-panel dismissal and reduced-motion settings/OS preference.
-- Clear local entries/files through Profile or administrator Settings. Refresh and verify the workspace is empty.
+**THAAYMADI (தாய்மடி)** is a technology-focused pregnancy-care and monitoring platform concept designed to support expectant mothers and their assigned healthcare professionals through connected digital tools.
 
-No browser execution or automated build/test command was available through the editor tools during this completion; the checklist is not a claim of passing tests.
+The platform brings together a web experience, a planned wearable device, pregnancy information, health-record organisation and mother–doctor access.
 
-## Production next stage
-Initialize OnSpace Cloud only when implementing real backend functionality. Add authenticated patient IDs, consent-governed assignments, least-privilege RLS, private buckets and signed file access, append-only clinical history, audit trails and tested failure handling before accepting real records. Use server-side OnSpace AI for a separately stored report analysis only after explicit implementation. Notifications require configured, verified providers and provider-confirmed delivery states. Clinicians must approve every clinical rule and educational translation. Validated medical hardware, security/privacy review and applicable regulatory approval are prerequisites for real-world use.
+> **Important:** THAAYMADI is a developing project concept, not a replacement for professional medical care or a clinically validated diagnostic device.
 
-Education source links: NHS Best Start in Life, week-by-week pregnancy guide and exercising in pregnancy (source pages checked on 4 December 2026; this is not clinical review).
+## 🌐 Explore the Platform
+
+| Experience | Description |
+|---|---|
+| Official Website | Project overview, purpose and platform information |
+| Web Application | Digital pregnancy-care experience and planned user workflows |
+
+**Official Website:** https://www.thaaymadi.site/
+
+## 🚀 Core Platform Areas
+
+- **Mother Dashboard** — Pregnancy-related information and monitoring views.
+- **Doctor Access** — Assigned healthcare professional access.
+- **Health Records** — Organise uploaded medical documents.
+- **Pregnancy Journey** — Week-by-week educational information.
+- **Monitoring Interface** — Display supported readings and labelled demo data.
+- **Notifications & SOS Concept** — Planned alert workflows.
+- **Language Support** — English, Tamil, Malayalam, Hindi, Telugu and Kannada.
+
+## ⌚ Wearable Device Concept
+
+The planned wearable prototype uses an ESP32 development board and sensors.
+
+| Component | Intended Role |
+|---|---|
+| ESP32 | Main processing and connectivity |
+| Bluetooth | Data transfer |
+| MAX30102 | Experimental optical pulse sensing |
+| DS18B20 | Contact-point temperature sensing |
+| FSR Sensor | Local contact-force detection |
+| MPU6050 | Movement and orientation detection |
+| OLED Display | Device information |
+| Vibration Motor | Notification feedback |
+| Rechargeable Battery | Portable power |
+| PCB and Enclosure | Hardware integration |
+
+### Sensor Capability Notes
+
+- MAX30102 is not a fetal-heart-rate measurement device.
+- DS18B20 measures contact-point temperature.
+- FSR detects local applied force, not uterine contractions.
+- MPU6050 tracks device movement, not fetal movement.
+- The listed components do not provide validated blood pressure, glucose or fetal-health measurements.
+
+## 🔄 Platform Workflow
+
+```mermaid
+flowchart TD
+    A[Mother uses THAAYMADI] --> B[Web Application]
+    B --> C[Records and Monitoring Views]
+    D[Wearable Prototype] --> E[Supported Sensor Readings]
+    E --> F[Bluetooth Data Transfer]
+    F --> B
+    B --> G[Information Shared with Doctor]
+    G --> H[Professional Clinical Review]
