@@ -1,0 +1,14 @@
+import { useState,useRef,useMemo } from 'react';
+import { toast } from 'sonner';
+import { Download,ArrowLeft } from 'lucide-react';
+import { useDemoData } from '@/hooks/useDemoData';
+import { useDemoProfile } from '@/hooks/useDemoProfile';
+import { useLanguage } from '@/hooks/useLanguage';
+import { formatDate } from '@/lib/format';
+import { buildReport,exportReport } from '@/lib/report';
+import Modal from '@/components/features/Modal';
+import ReportSheet from '@/components/features/ReportSheet';
+import ReportOptionsForm from '@/components/forms/ReportOptionsForm';
+import type { ReportOptions,ReportIdentity } from '@/types/report';
+interface Props {onClose:()=>void;}
+export default function ReportGenerator({onClose}:Props){const {data,update}=useDemoData();const {profile}=useDemoProfile();const {t,locale}=useLanguage();const [options,setOptions]=useState<ReportOptions|null>(null);const [busy,setBusy]=useState(false);const root=useRef<HTMLDivElement>(null);const [generated]=useState(()=>new Date().toISOString());const [reference]=useState(()=>`TM-${crypto.randomUUID().slice(0,8).toUpperCase()}`);const sections=useMemo(()=>options?buildReport(data,options,t,locale):[],[data,options,t,locale]);const identity:ReportIdentity={name:profile?.role==='mother'?profile.name:t('demoPatient'),week:profile?.role==='mother'?String(profile.week):t('unavailable'),dueDate:data.contacts.dueDate?formatDate(data.contacts.dueDate,locale):t('unavailable'),phone:data.contacts.consentExport?data.contacts.phone:'',emergency:data.contacts.consentExport?`${data.contacts.emergencyName} ${data.contacts.emergencyPhone}`.trim():'',generated:formatDate(generated,locale,true),reference,period:options?.mode==='range'?`${formatDate(options.from,locale)} — ${formatDate(options.to,locale)}`:t('complete')};const download=async()=>{if(!root.current||busy)return;setBusy(true);try{await exportReport(root.current,`தாய்மடி-${reference}.pdf`);update({},'report');toast.success(t('downloadPdf'));}catch{toast.error(t('failed'));}finally{setBusy(false);}};return <Modal title={t('report')} onClose={onClose} busy={busy} wide>{!options?<ReportOptionsForm onPreview={setOptions}/>:<><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><button className="btn-secondary" disabled={busy} onClick={()=>setOptions(null)}><ArrowLeft size={16}/>{t('previous')}</button><button className="btn-primary" disabled={busy} onClick={download}><Download size={17}/>{t(busy?'preparing':'downloadPdf')}</button></div><div className="report-preview-scroll max-h-[62vh] overflow-auto rounded-2xl bg-muted p-3"><div ref={root} className="space-y-4"><ReportSheet identity={identity} index={0} total={sections.length+1}/>{sections.map((section,i)=><ReportSheet identity={identity} section={section} index={i+1} total={sections.length+1} key={i}/>)}</div></div><p className="mt-4 text-sm text-subtle">{t('pdfNotice')}</p></>}</Modal>;}

@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom';
+import { ClipboardCheck,FolderHeart,Sparkles,CalendarDays,ArrowUpRight } from 'lucide-react';
+import { useLanguage } from '@/hooks/useLanguage';
+export default function DashboardShortcuts(){const {t}=useLanguage();const links=[{key:'assessment',icon:ClipboardCheck,path:'assessment'},{key:'records',icon:FolderHeart,path:'records'},{key:'assistant',icon:Sparkles,path:'assistant'},{key:'appointments',icon:CalendarDays,path:'appointments'}];return <section className="card"><h2 className="mb-4 font-semibold">{t('quick')}</h2><div className="grid gap-2 sm:grid-cols-2">{links.map(({key,icon:Icon,path})=><Link className="flex min-h-16 items-center gap-3 rounded-2xl bg-muted/60 px-4 py-3 text-sm hover:opacity-80" to={`/demo/${path}`} key={key}><Icon className="shrink-0 text-primary" size={20}/>{t(key)}<ArrowUpRight className="ml-auto shrink-0" size={16}/></Link>)}</div></section>;}

@@ -1,0 +1,7 @@
+import { Link } from 'react-router-dom';
+import { Flower2,ArrowRight } from 'lucide-react';
+import { useLanguage } from '@/hooks/useLanguage';
+import { usePregnancyWeek } from '@/hooks/usePregnancyWeek';
+import { useDemoData } from '@/hooks/useDemoData';
+import { formatDate } from '@/lib/format';
+export default function PregnancyProgress(){const {t,locale}=useLanguage();const week=usePregnancyWeek();const {data}=useDemoData();return <section className="card bg-lavender/50"><div className="flex items-center justify-between"><h2 className="font-semibold">{t('progress')}</h2><Flower2 className="text-primary" size={24}/></div><p className="mt-5 text-3xl font-semibold text-primary">{week?`${t('week')} ${week}`:t('unavailable')}</p><p className="mt-2 text-sm text-subtle">{t('trimester')}: {week?week<=13?1:week<=27?2:3:'—'}</p><div className="my-5 h-2 overflow-hidden rounded-full bg-primary/10" role="progressbar" aria-label={t('progress')} aria-valuemin={0} aria-valuemax={40} aria-valuenow={week??0}><div className="h-full origin-left rounded-full bg-primary transition-transform duration-300" style={{transform:`scaleX(${(week??0)/40})`}}/></div><p className="text-xs text-subtle">{t('dueDate')}: {data.contacts.dueDate?formatDate(data.contacts.dueDate,locale):t('unavailable')}</p><Link to="/demo/journey" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary">{t('journey')}<ArrowRight size={16}/></Link></section>;}

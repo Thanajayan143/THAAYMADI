@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --background: 40 33% 98%; --foreground: 174 32% 15%; --primary: 173 48% 28%; --muted: 165 28% 94%; --subtle: 170 12% 39%; --rose: 345 65% 94%; --lavender: 267 55% 94%; --aqua: 174 45% 90%; --cream: 36 64% 94%; --border: 166 18% 87%; --danger: 355 65% 40%; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:100px; }
+body { margin:0; background:hsl(var(--background)); color:hsl(var(--foreground)); font-family:Inter,'Noto Sans Tamil','Noto Sans Malayalam','Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Kannada',sans-serif; font-size:16px; line-height:1.65; }
+html:lang(ta) body { font-family:'Noto Sans Tamil',Inter,sans-serif; }
+html:lang(ml) body { font-family:'Noto Sans Malayalam',Inter,sans-serif; }
+html:lang(hi) body { font-family:'Noto Sans Devanagari',Inter,sans-serif; }
+html:lang(te) body { font-family:'Noto Sans Telugu',Inter,sans-serif; }
+html:lang(kn) body { font-family:'Noto Sans Kannada',Inter,sans-serif; }
+html:not([lang='ta']) .font-display { font-family:inherit; }
+main { min-height:40vh; }
+label,input,select,textarea { overflow-wrap:break-word; }
+input[type='file']::file-selector-button { border:0; border-radius:8px; padding:8px 12px; margin-right:12px; color:hsl(var(--primary)); background:hsl(var(--muted)); cursor:pointer; }
+input[type='checkbox'] { accent-color:hsl(var(--primary)); }
+button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
+button,a { transition:transform .2s,opacity .2s; }
+button:active { transform:scale(.98); }
+button:disabled { opacity:.45; cursor:not-allowed; }
+:focus-visible { outline:3px solid hsl(var(--primary)); outline-offset:4px; }
+::selection { background:hsl(var(--aqua)); }
+@layer components {
+ .container-wide { @apply mx-auto w-full max-w-[1360px] px-6 lg:px-12; }
+ .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold; }
+ .btn-primary { @apply btn bg-primary text-white hover:opacity-90; box-shadow:0 6px 20px hsl(var(--primary)/.13); }
+ .btn-secondary { @apply btn border border-border bg-white text-foreground hover:bg-muted; }
+ .card { @apply rounded-3xl border border-border bg-white p-6 shadow-soft; }
+ .eyebrow { @apply mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-primary; }
+ .heading { @apply text-3xl font-semibold leading-[1.5] tracking-tight md:text-4xl; }
+ .field { @apply w-full rounded-xl border border-border bg-white px-4 py-3 text-base outline-none focus:border-primary; }
+ .label { @apply mb-2 block text-base font-medium; }
+ .chip { @apply inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-primary; }
+}
+.brand { font-family:'Noto Serif Tamil',serif; font-weight:700; letter-spacing:-.06em; }
+.navbar { background:hsl(var(--background)/.94); backdrop-filter:blur(16px); }
+.hero { position:relative; overflow:hidden; background:radial-gradient(ellipse at 12% 32%,hsl(var(--aqua)/.35),transparent 55%),radial-gradient(ellipse at 80% 80%,hsl(var(--rose)/.7),transparent 45%); }
+.hero-visual { position:relative; padding:8px; }
+.hero-visual:before { content:''; position:absolute; inset:7% -3% -3% 6%; border:1px solid hsl(var(--primary)/.16); border-radius:48% 48% 30% 30%; transform:rotate(6deg); }
+.hero-photo { height:570px; width:100%; object-fit:cover; object-position:23% center; border-radius:180px 180px 32px 32px; }
+.glass-card { background:hsl(0 0% 100%/.94); border:1px solid hsl(0 0% 100%/.85); box-shadow:0 16px 40px hsl(var(--foreground)/.1); backdrop-filter:blur(12px); }
+.dot { width:8px; height:8px; display:inline-block; border-radius:50%; background:hsl(var(--primary)); }
+.workflow-line { position:absolute; left:7%; right:7%; top:43px; border-top:2px dashed hsl(var(--primary)/.25); }
+.workflow-step { transition:opacity .2s,transform .2s; }
+.workflow-step.active { transform:translateY(-6px); }
+.feature-card { transition:transform .25s; }
+.feature-card:hover { transform:translateY(-5px); }
+.reveal { animation:reveal .3s ease both; }
+.stagger-1 { animation-delay:.04s; } .stagger-2 { animation-delay:.08s; } .stagger-3 { animation-delay:.12s; }
+@keyframes reveal { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.modal-backdrop { background:hsl(var(--foreground)/.4); backdrop-filter:blur(5px); }
+.sidebar-link { @apply flex min-h-12 items-center gap-3 rounded-xl px-4 py-3 text-sm text-subtle hover:bg-muted; }
+.sidebar-link.active { @apply bg-muted font-semibold text-primary; }
+.report-page { background:white; padding:40px; width:794px; max-width:100%; }
+.report-page h2 { color:hsl(var(--primary)); margin:24px 0 12px; font-weight:700; }
+.report-page table { width:100%; border-collapse:collapse; font-size:13px; }
+.report-page th,.report-page td { padding:12px; border-bottom:1px solid hsl(var(--border)); text-align:left; }
+.report-page th { background:hsl(var(--muted)); }
+.data-table { width:100%; min-width:560px; border-collapse:collapse; font-size:14px; }
+.data-table th { padding:12px 16px; text-align:left; color:hsl(var(--primary)); background:hsl(var(--muted)); font-weight:600; }
+.data-table td { padding:16px; border-bottom:1px solid hsl(var(--border)); }
+.data-table tbody tr:last-child td { border-bottom:0; }
+.workflow-connector { position:absolute; left:43px; top:43px; bottom:43px; border-left:2px dashed hsl(var(--primary) / .3); }
+.workflow-connector span { display:none; }
+.report-sheet { position:relative; width:794px; height:1123px; padding:32px 36px 72px; flex-shrink:0; background:hsl(0 0% 100%); color:hsl(var(--foreground)); overflow:hidden; }
+.report-banner { display:block; width:100%; max-width:640px; height:auto; margin:0 auto; object-fit:contain; }
+.report-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:12px; line-height:1.5; }
+.report-table th { background:hsl(var(--muted)); color:hsl(var(--primary)); font-weight:600; }
+.report-table th,.report-table td { padding:10px; border-bottom:1px solid hsl(var(--border)); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+.report-table tbody tr:nth-child(even) { background:hsl(var(--lavender) / .35); }
+.report-sheet:first-child .report-table th,.report-sheet:first-child .report-table td { padding:6px 10px; }
+.report-sheet:first-child .mt-5 { margin-top:12px; }
+.report-sheet:first-child .my-5 { margin-top:12px; margin-bottom:12px; }
+.report-sheet:first-child h1 { margin-top:12px; font-size:22px; line-height:1.4; }
+.report-footer { position:absolute; left:36px; right:36px; bottom:24px; display:flex; justify-content:space-between; gap:16px; padding-top:12px; border-top:1px solid hsl(var(--border)); font-size:10px; line-height:1.6; color:hsl(var(--subtle)); }
+.report-footer p { margin:0; max-width:50%; }
+@media(min-width:1024px) { .workflow-connector { left:7%; right:7%; top:43px; bottom:auto; height:2px; border-left:0; border-top:2px dashed hsl(var(--primary) / .3); } .workflow-connector span { display:block; height:2px; width:100%; margin-top:-2px; transform-origin:left; background:hsl(var(--primary)); transition:transform .3s; } }
+@media(max-width:640px) { .container-wide { padding-left:20px; padding-right:20px; } .hero-photo { height:430px; } .hero-visual { margin:12px 12px 24px; max-width:calc(100% - 24px); } .workflow-line { display:none; } .report-page { padding:20px; } .navbar a[aria-label='தாய்மடி'] > span > span:first-child { display:none; } .navbar .brand { font-size:24px; } .navbar .brand + span { display:none; } .navbar .btn-secondary { font-size:12px; } }
+
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+html[data-reduced-motion='true'] *,html[data-reduced-motion='true'] *::before { animation:none!important; transition:none!important; scroll-behavior:auto!important; }

@@ -1,0 +1,11 @@
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { PARAMETERS } from '@/constants/health';
+import { readingSchema } from '@/lib/validations';
+import { localDateTime } from '@/lib/format';
+import { useLanguage } from '@/hooks/useLanguage';
+import { useDemoMutation } from '@/hooks/useDemoMutation';
+import FormError from '@/components/forms/FormError';
+interface Props {onSaved:()=>void;}
+export default function ReadingForm({onSaved}:Props){const {t}=useLanguage();const mutate=useDemoMutation();const form=useForm<z.infer<typeof readingSchema>>({resolver:zodResolver(readingSchema),defaultValues:{parameter:'pulse',value:'',date:localDateTime()}});const parameter=form.watch('parameter');return <form className="space-y-5" onSubmit={form.handleSubmit(v=>{const unit=PARAMETERS.find(p=>p.key===v.parameter)?.unit??'';const reading={id:crypto.randomUUID(),parameter:v.parameter,value:v.value,unit,date:new Date(v.date).toISOString(),source:'manual' as const};if(mutate(old=>({...old,readings:[reading,...old.readings]}),'addReading'))onSaved();})}><p className="rounded-xl bg-muted p-3 text-sm text-subtle">{t('localNotice')}</p><div><label className="label" htmlFor="readingParameter">{t('monitoring')}</label><select id="readingParameter" className="field" {...form.register('parameter')}>{PARAMETERS.map(p=><option value={p.key} key={p.key}>{t(p.key)} · {p.unit}</option>)}</select></div><div><label className="label" htmlFor="readingValue">{t('value')} ({PARAMETERS.find(p=>p.key===parameter)?.unit})</label><input id="readingValue" inputMode={parameter==='bp'?'text':'decimal'} placeholder={parameter==='bp'?'120/80':undefined} className="field" {...form.register('value')}/><FormError visible={!!form.formState.errors.value}/></div><div><label className="label" htmlFor="readingDate">{t('recordingDate')}</label><input id="readingDate" type="datetime-local" max={localDateTime()} className="field" {...form.register('date')}/><FormError visible={!!form.formState.errors.date}/></div><p className="text-xs text-subtle">{t('manual')} · {t('protocol')}</p><button className="btn-primary w-full" type="submit">{t('save')}</button></form>;}

@@ -1,0 +1,10 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from '@/App';
+import { LanguageProvider } from '@/hooks/useLanguage';
+import { DemoProvider } from '@/hooks/useDemoProfile';
+import { DemoDataProvider } from '@/hooks/useDemoData';
+import ErrorBoundary from '@/components/features/ErrorBoundary';
+import { MotionProvider } from '@/hooks/useMotionPreference';
+import '@/index.css';
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><ErrorBoundary><LanguageProvider><DemoProvider><DemoDataProvider><MotionProvider><App/></MotionProvider></DemoDataProvider></DemoProvider></LanguageProvider></ErrorBoundary></React.StrictMode>);

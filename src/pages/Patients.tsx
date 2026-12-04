@@ -1,0 +1,7 @@
+import { Link,Navigate } from 'react-router-dom';
+import { UserRound,ArrowUpRight } from 'lucide-react';
+import { useLanguage } from '@/hooks/useLanguage';
+import { useDemoProfile } from '@/hooks/useDemoProfile';
+import { useDemoData } from '@/hooks/useDemoData';
+import PageHeading from '@/components/features/PageHeading';
+export default function Patients(){const {t}=useLanguage();const {profile}=useDemoProfile();const {data}=useDemoData();if(profile?.role==='mother')return <Navigate to="/demo" replace/>;return <div className="reveal"><PageHeading title={t(profile?.role==='admin'?'users':'patients')} description={t('noRealPatients')}/><div className="card"><div className="flex items-center gap-4"><span className="rounded-2xl bg-aqua p-4"><UserRound className="text-primary" size={28}/></span><div><h2 className="text-xl font-semibold">{t('demoPatient')}</h2><p className="mt-1 text-sm text-subtle">{t('demoWorkspace')}</p></div></div><div className="my-6 flex flex-wrap gap-4"><span className="chip">{t('records')} · {data.records.length}</span><span className="chip">{t('assessment')} · {data.assessments.length}</span></div><div className="flex flex-wrap gap-3"><Link className="btn-secondary" to="/demo/records">{t('records')}<ArrowUpRight size={16}/></Link><Link className="btn-secondary" to="/demo/history">{t('history')}<ArrowUpRight size={16}/></Link><Link className="btn-secondary" to="/demo/assessment">{t('assessment')}<ArrowUpRight size={16}/></Link></div></div><p className="mt-6 text-sm text-subtle">{t('noSecureAuth')}</p></div>;}

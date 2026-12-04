@@ -1,0 +1,6 @@
+export function formatDate(value:string,locale:string,withTime=false){const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleString(locale,withTime?{dateStyle:'medium',timeStyle:'short'}:{dateStyle:'medium'});}
+export function localDate(){const date=new Date();return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
+export function localDateTime(){const date=new Date();return `${localDate()}T${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`;}
+export function inPeriod(date:string,from:string,to:string){const d=new Date(date);const day=date.includes('T')&&!Number.isNaN(d.getTime())?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:date.slice(0,10);return (!from||day>=from)&&(!to||day<=to);}
+export function downloadBlob(blob:Blob,name:string){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+export function chunks<T>(items:T[],size:number){return Array.from({length:Math.ceil(items.length/size)},(_,i)=>items.slice(i*size,(i+1)*size));}
